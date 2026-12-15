@@ -1,52 +1,53 @@
 # inno-medical-edu-sim
 
-**آموزش و ارزیابی بالینی دانشجویان**
+**Clinical Training & Evaluation Simulator** — automated scoring and concept-aware feedback for clinical vignette practice (education informatics).
 
-> وضعیت: **TRL 4** — نمونه‌ی آزمایشگاهی با اعتبارسنجی اجزا روی **داده‌ی مصنوعی** (بدون داده‌ی بیمار). برای ارزیابی بالینی یا میدانی آماده نیست. ← [مستندات TRL](docs/TRL.md)
+**Maturity level 5** — validated prototype on **real public** MedQA USMLE-4-options with held-out official test and external PubMedQA-labeled evaluation. Not a classroom deployment and not clinical decision support. See [docs/MATURITY.md](docs/MATURITY.md).
 
-## نیاز شناسایی‌شده
-نیاز به ارزیابی عینی (OSCE) و سناریوی بالینی بدون ظرفیت کافی استاد.
+## Need
+Objective clinical-vignette practice and checklist-style feedback when educator capacity is limited.
 
-## محصول
-بانک سناریوی شبیه‌سازی و ارزیابی نیمه‌خودکار مهارت بالینی.
+## Product
+- Public vignette bank ingest (MedQA)
+- Automated MCQ / label scoring against gold keys
+- Concept-aware feedback retrieval (MetaMap phrases / MeSH)
+- Progress / mastery analytics module (simulation-backed demos + OSCE lab tools)
 
-## کاربران و ذی‌نفعان
-دانشکده‌ی پزشکی، مرکز مهارت‌های بالینی
+## Users
+Medical schools and clinical-skills centres (software study audience).
 
-## قابلیت‌های هدف
-- بانک سناریوی بالینی
-- چک‌لیست ارزیابی OSCE
-- گزارش پیشرفت دانشجو
+## Quick start
 
-## داده
-سناریوهای ساختگی و چک‌لیست‌های استاندارد. در مراحل اولیه فقط داده‌ی مصنوعی یا بی‌نام‌شده استفاده می‌شود.
-
-## ریسک‌ها و محدودیت‌ها
-عدالت ارزیابی؛ تأیید روایی توسط اساتید.
-
-## مسیر پیشنهادی
-1. ✅ TRL 1 → 2: تعریف نیاز و معیار موفقیت (جدول معیارها در [docs/TRL.md](docs/TRL.md)).
-2. ✅ TRL 3: نمونه‌ی آزمایشگاهی روی داده‌ی مصنوعی همراه با تست.
-3. ✅ TRL 4: اعتبارسنجی اجزا در آزمایشگاه با تست‌های خودکار (CI روی هر push).
-4. ⬜ TRL 5: اعتبارسنجی در محیط مرتبط با داده‌ی واقعی بی‌نام‌شده — نیازمندی‌ها در [docs/TRL.md](docs/TRL.md).
-
-## یادداشت
-این ریپو بخشی از مجموعه‌ی `inno-medical-*` برای دانشگاه‌های علوم پزشکی و وزارت بهداشت است. هیچ‌یک از خروجی‌ها جایگزین قضاوت بالینی نیست.
-
-## راه‌اندازی سریع
 ```bash
-pip install -r requirements.txt           # فقط numpy
+pip install -r requirements.txt
 export PYTHONPATH=src
-python -m inno_medical_edu_sim generate --out data/sample # تولید داده‌ی مصنوعی (قطعی با seed)
-python -m inno_medical_edu_sim validate                   # اجرای معیارهای TRL 4 روی ۳ seed
-python -m inno_medical_edu_sim demo
+python -m inno_medical_edu_sim download-data   # MedQA + PubMedQA, checksum-verified
+python -m inno_medical_edu_sim run_maturity5  # one-command maturity level 5 pipeline
 python -m unittest discover -s tests -v
 ```
 
-## آنچه پیاده‌سازی شده
-بانک ۴ سناریو، چک‌لیست OSCE وزن‌دار با آیتم‌های بحرانی (قبولی مشروط)، نمره‌ی ۱ تا ۵، گزارش پیشرفت دانشجو.
+Synthetic OSCE lab (optional):
 
-## نتیجه‌ی اعتبارسنجی (داده‌ی مصنوعی)
-نتیجه‌ی کامل: [docs/VALIDATION.md](docs/VALIDATION.md) · کارت داده: [docs/DATA_CARD.md](docs/DATA_CARD.md)
+```bash
+python -m inno_medical_edu_sim generate --out data/sample
+python -m inno_medical_edu_sim validate
+python -m inno_medical_edu_sim demo
+```
 
-> ⚠️ همه‌ی اعداد روی داده‌ی مصنوعی‌اند و ادعای عملکرد بالینی یا میدانی نیستند.
+## Maturity level 5 evidence
+
+| Item | Location |
+|---|---|
+| Datasets | MedQA USMLE 4-options (CC-BY-4.0); PubMedQA labeled (MIT) — [docs/DATA_CARD.md](docs/DATA_CARD.md) |
+| How to reproduce | `python -m inno_medical_edu_sim run_maturity5` |
+| Results | [docs/maturity5/results.json](docs/maturity5/results.json) · mirrored [docs/results.json](docs/results.json) |
+| Figures | [docs/maturity5/figures/](docs/maturity5/figures/) |
+| Limits | No real student logs; concept tags are proxies; not high-stakes or clinical use |
+
+Headline metrics are written by the pipeline into `results.json` (scoring accuracy on public gold keys; TF-IDF concept Jaccard@5 vs random on MedQA test and PubMedQA external; step1→step2&3 transfer; clearly labeled simulated mastery correlations).
+
+## Risks and limits
+Fairness of automated feedback; educator review required; public exam items may appear in model pretraining corpora; no claim of learning-outcome improvement in live courses.
+
+## Note
+Part of the `inno-medical-*` line. Outputs support educators; they never replace clinical judgment.

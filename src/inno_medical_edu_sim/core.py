@@ -1,6 +1,7 @@
 """OSCE scenario bank, checklist scoring and progress reports for medical students.
 
-Lab prototype on SYNTHETIC data only (TRL 4). Supports human examiners; does not replace them.
+Synthetic lab path (kept for unit tests). Maturity level 5 evidence uses public
+MedQA/PubMedQA via `vignette_eval.run_maturity5`. Supports human examiners; does not replace them.
 """
 import numpy as np
 

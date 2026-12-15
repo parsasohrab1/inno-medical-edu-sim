@@ -1,0 +1,28 @@
+{
+  "dataset": "MedQA-USMLE-4-options",
+  "downloaded_at_utc": "2026-12-15T06:55:08.441267+00:00",
+  "files": {
+    "train": {
+      "name": "phrases_no_exclude_train.jsonl",
+      "url": "https://huggingface.co/datasets/GBaker/MedQA-USMLE-4-options/resolve/main/phrases_no_exclude_train.jsonl",
+      "sha256": "3a65baf760f17c395058d6699315a7ce8aa767c50cb193fea87ceb94dd790324",
+      "license": "CC-BY-4.0",
+      "source": "https://huggingface.co/datasets/GBaker/MedQA-USMLE-4-options",
+      "citation": "Jin et al., MedQA (arXiv:2009.13081); HF mirror GBaker/MedQA-USMLE-4-options",
+      "path": "data/raw/medqa/phrases_no_exclude_train.jsonl",
+      "bytes": 16211077,
+      "verified_sha256": "3a65baf760f17c395058d6699315a7ce8aa767c50cb193fea87ceb94dd790324"
+    },
+    "test": {
+      "name": "phrases_no_exclude_test.jsonl",
+      "url": "https://huggingface.co/datasets/GBaker/MedQA-USMLE-4-options/resolve/main/phrases_no_exclude_test.jsonl",
+      "sha256": "c3b905ccfa66152dc25afbcb2c10e86c0bdb208824f0658fcdb2c040f60a2beb",
+      "license": "CC-BY-4.0",
+      "source": "https://huggingface.co/datasets/GBaker/MedQA-USMLE-4-options",
+      "citation": "Jin et al., MedQA (arXiv:2009.13081); HF mirror GBaker/MedQA-USMLE-4-options",
+      "path": "data/raw/medqa/phrases_no_exclude_test.jsonl",
+      "bytes": 2075679,
+      "verified_sha256": "c3b905ccfa66152dc25afbcb2c10e86c0bdb208824f0658fcdb2c040f60a2beb"
+    }
+  }
+}
