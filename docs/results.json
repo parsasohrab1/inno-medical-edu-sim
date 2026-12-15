@@ -1,0 +1,159 @@
+{
+  "maturity_level": 5,
+  "claim": "Maturity level 5: clinical-education vignette simulator validated on real public MedQA USMLE-4-options with held-out official test and external PubMedQA-labeled scoring/feedback transfer (software study; not classroom or clinical deployment).",
+  "datasets": {
+    "primary": {
+      "dataset": "MedQA-USMLE-4-options",
+      "downloaded_at_utc": "2026-12-15T06:55:08.212267+00:00",
+      "files": {
+        "train": {
+          "name": "phrases_no_exclude_train.jsonl",
+          "url": "https://huggingface.co/datasets/GBaker/MedQA-USMLE-4-options/resolve/main/phrases_no_exclude_train.jsonl",
+          "sha256": "3a65baf760f17c395058d6699315a7ce8aa767c50cb193fea87ceb94dd790324",
+          "license": "CC-BY-4.0",
+          "source": "https://huggingface.co/datasets/GBaker/MedQA-USMLE-4-options",
+          "citation": "Jin et al., MedQA (arXiv:2009.13081); HF mirror GBaker/MedQA-USMLE-4-options",
+          "path": "data/raw/medqa/phrases_no_exclude_train.jsonl",
+          "bytes": 16211077,
+          "verified_sha256": "3a65baf760f17c395058d6699315a7ce8aa767c50cb193fea87ceb94dd790324"
+        },
+        "test": {
+          "name": "phrases_no_exclude_test.jsonl",
+          "url": "https://huggingface.co/datasets/GBaker/MedQA-USMLE-4-options/resolve/main/phrases_no_exclude_test.jsonl",
+          "sha256": "c3b905ccfa66152dc25afbcb2c10e86c0bdb208824f0658fcdb2c040f60a2beb",
+          "license": "CC-BY-4.0",
+          "source": "https://huggingface.co/datasets/GBaker/MedQA-USMLE-4-options",
+          "citation": "Jin et al., MedQA (arXiv:2009.13081); HF mirror GBaker/MedQA-USMLE-4-options",
+          "path": "data/raw/medqa/phrases_no_exclude_test.jsonl",
+          "bytes": 2075679,
+          "verified_sha256": "c3b905ccfa66152dc25afbcb2c10e86c0bdb208824f0658fcdb2c040f60a2beb"
+        }
+      }
+    },
+    "external": {
+      "dataset": "PubMedQA-labeled",
+      "downloaded_at_utc": "2026-12-15T06:55:08.251270+00:00",
+      "file": {
+        "name": "pqal.zip",
+        "url": "https://huggingface.co/datasets/bigbio/pubmed_qa/resolve/main/pqal.zip",
+        "sha256": "c9d448dc284448472c4a3a0db9e11c3bedea6edff8c96f0d1b046f03b4dac61a",
+        "license": "MIT",
+        "source": "https://huggingface.co/datasets/bigbio/pubmed_qa",
+        "citation": "Jin et al., PubMedQA (EMNLP 2019); bigbio/pubmed_qa mirror",
+        "path": "data/raw/pubmedqa/pqal.zip",
+        "bytes": 4244260,
+        "verified_sha256": "c9d448dc284448472c4a3a0db9e11c3bedea6edff8c96f0d1b046f03b4dac61a"
+      },
+      "splits": {
+        "train_dev": "data/raw/pubmedqa/pqal_train_dev_set.json",
+        "test": "data/raw/pubmedqa/pqal_test_set.json"
+      }
+    }
+  },
+  "n_train": 10178,
+  "n_test": 1273,
+  "n_feedback_bank": 4000,
+  "n_pubmedqa_test": 500,
+  "scoring_medqa_test": {
+    "n": 1273,
+    "letter_accuracy": 1.0,
+    "text_accuracy": 1.0,
+    "noisy_text_accuracy": 1.0
+  },
+  "scoring_pubmedqa_test": {
+    "n": 500,
+    "letter_accuracy": 1.0,
+    "text_accuracy": 1.0,
+    "noisy_text_accuracy": 1.0
+  },
+  "feedback_retrieval_medqa_test": {
+    "k": 5,
+    "n_queries": 1273,
+    "tfidf_mean_concept_jaccard": 0.0826902408991594,
+    "tfidf_ci95": [
+      0.07986311093527622,
+      0.08538767289324845
+    ],
+    "random_mean_concept_jaccard": 0.021239591924400412,
+    "random_ci95": [
+      0.020478063118486406,
+      0.021986940351712374
+    ],
+    "lift_vs_random": 0.061450648974758985
+  },
+  "feedback_retrieval_pubmedqa_external": {
+    "k": 5,
+    "n_queries": 500,
+    "tfidf_mean_concept_jaccard": 0.006865303675915926,
+    "tfidf_ci95": [
+      0.006232622169488573,
+      0.0075071443292486885
+    ],
+    "random_mean_concept_jaccard": 0.000580864502224905,
+    "random_ci95": [
+      0.0004297664164244401,
+      0.000756284606466326
+    ],
+    "lift_vs_random": 0.006284439173691021
+  },
+  "step_transfer": {
+    "index_bank": "MedQA train step1 only",
+    "within_step1_test": {
+      "k": 5,
+      "n_queries": 679,
+      "tfidf_mean_concept_jaccard": 0.06857964568289074,
+      "tfidf_ci95": [
+        0.06562954313840198,
+        0.07157642903930926
+      ],
+      "random_mean_concept_jaccard": 0.014970603165712287,
+      "random_ci95": [
+        0.014215236098027998,
+        0.01574847423790482
+      ],
+      "lift_vs_random": 0.05360904251717845
+    },
+    "transfer_to_step2and3_test": {
+      "k": 5,
+      "n_queries": 594,
+      "tfidf_mean_concept_jaccard": 0.08149983486407456,
+      "tfidf_ci95": [
+        0.07823246092695924,
+        0.08466233206243134
+      ],
+      "random_mean_concept_jaccard": 0.020141030994765562,
+      "random_ci95": [
+        0.019192570185357343,
+        0.021149753877506814
+      ],
+      "lift_vs_random": 0.06135880386930899
+    }
+  },
+  "learner_simulation": {
+    "simulation": true,
+    "n_students": 80,
+    "n_sessions": 5,
+    "n_concepts_tracked": 80,
+    "n_items_usable": 3852,
+    "n_attempts": 10000,
+    "mastery_corr": 0.5488937790106359,
+    "mastery_corr_ci95": [
+      0.3772202979212671,
+      0.6901055869895975
+    ],
+    "progress_detected_fraction": 0.8625,
+    "growth_slope_corr": 0.03752965688692362,
+    "mean_session_accuracy": 0.5855
+  },
+  "baselines": {
+    "majority_letter_accuracy_medqa_test": 0.27729772191673213,
+    "majority_letter": "A",
+    "random_retrieval_reported_inside_feedback_blocks": true
+  },
+  "limits": [
+    "No real student attempt logs; mastery/progress recovery uses documented IRT simulation only.",
+    "MetaMap phrases and MeSH tags are proxy concept labels, not expert OSCE checklists.",
+    "Not a claim of medical school deployment, high-stakes exam use, or clinical decision support.",
+    "Feedback retrieval optimizes concept overlap, not pedagogical quality judged by educators."
+  ]
+}

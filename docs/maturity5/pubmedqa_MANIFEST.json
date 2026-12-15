@@ -1,0 +1,19 @@
+{
+  "dataset": "PubMedQA-labeled",
+  "downloaded_at_utc": "2026-12-15T06:55:08.503227+00:00",
+  "file": {
+    "name": "pqal.zip",
+    "url": "https://huggingface.co/datasets/bigbio/pubmed_qa/resolve/main/pqal.zip",
+    "sha256": "c9d448dc284448472c4a3a0db9e11c3bedea6edff8c96f0d1b046f03b4dac61a",
+    "license": "MIT",
+    "source": "https://huggingface.co/datasets/bigbio/pubmed_qa",
+    "citation": "Jin et al., PubMedQA (EMNLP 2019); bigbio/pubmed_qa mirror",
+    "path": "data/raw/pubmedqa/pqal.zip",
+    "bytes": 4244260,
+    "verified_sha256": "c9d448dc284448472c4a3a0db9e11c3bedea6edff8c96f0d1b046f03b4dac61a"
+  },
+  "splits": {
+    "train_dev": "data/raw/pubmedqa/pqal_train_dev_set.json",
+    "test": "data/raw/pubmedqa/pqal_test_set.json"
+  }
+}
